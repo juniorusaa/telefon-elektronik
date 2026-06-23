@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ElektroShop — Teknoloji Her Bütçeye</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:#060611;color:#f0f0f0;font-family:Inter,sans-serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(0,0,0,.95);padding:0 6%;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #6366f1;}
+.logo{font-size:22px;font-weight:800;color:#fff;}.logo span{color:#6366f1;}
+nav ul{list-style:none;display:flex;gap:24px;}nav a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s;}nav a:hover{color:#6366f1;}
+.ncta{background:#6366f1;color:#fff;padding:8px 20px;font-size:13px;font-weight:700;text-decoration:none;border-radius:6px;}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#060611 0%,#6366f122 100%);}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,#6366f118 0%,transparent 60%);}
+.hc{position:relative;z-index:2;padding:0 6%;padding-top:80px;max-width:700px;}
+.htag{display:inline-block;background:#6366f122;border:1px solid #6366f144;color:#6366f1;padding:5px 14px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:22px;}
+h1{font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:800;line-height:1;color:#fff;margin-bottom:16px;letter-spacing:-.02em;}
+h1 span{color:#6366f1;}
+.hp{font-size:16px;color:rgba(255,255,255,.55);line-height:1.75;max-width:500px;margin-bottom:28px;font-weight:300;}
+.btns{display:flex;gap:12px;}
+.b1{background:#6366f1;color:#fff;padding:13px 28px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;}
+.b2{border:1px solid #6366f155;color:#6366f1;padding:12px 24px;font-size:14px;font-weight:500;text-decoration:none;border-radius:8px;}
+.svcs{padding:80px 6%;background:#fff;color:#111;}
+.stag{font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#6366f1;display:block;margin-bottom:10px;}
+.sh2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#111;margin-bottom:40px;letter-spacing:-.02em;}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sc{border:1px solid #eee;border-radius:12px;padding:28px;border-top:3px solid #6366f1;}
+.si{font-size:2.5rem;margin-bottom:12px;}.sn{font-size:18px;font-weight:700;color:#111;margin-bottom:8px;}.sd{font-size:13px;color:#666;line-height:1.6;}
+.stats{background:#6366f1;padding:56px 6%;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.sti{padding:20px;border-right:2px solid rgba(255,255,255,.2);}.sti:last-child{border:none;}
+.stN{font-size:3rem;font-weight:800;color:#fff;line-height:1;}.stL{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:6px;}
+.cta{background:#060611;padding:70px 6%;text-align:center;}
+.cta h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:10px;}
+.cta p{color:rgba(255,255,255,.6);font-size:15px;margin-bottom:26px;}
+.bc{background:#6366f1;color:#fff;padding:14px 44px;font-size:14px;font-weight:700;text-decoration:none;border-radius:8px;display:inline-block;}
+.contact{padding:80px 6%;background:#fff;color:#111;}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:960px;margin:48px auto 0;}
+.ci h3{font-size:20px;font-weight:700;color:#6366f1;margin-bottom:16px;}.ci p{font-size:14px;color:#666;line-height:2.3;}.ci strong{color:#111;}
+input,textarea{width:100%;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:8px;color:#111;padding:13px;font-family:Inter,sans-serif;font-size:14px;margin-bottom:10px;outline:none;}
+input:focus,textarea:focus{border-color:#6366f1;}textarea{height:88px;resize:vertical;}
+button[type=submit]{width:100%;background:#6366f1;color:#fff;border:none;border-radius:8px;padding:14px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;cursor:pointer;}
+footer{background:#060611;padding:24px 6%;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #6366f144;}
+.fl{font-size:20px;font-weight:800;color:#fff;}.fl span{color:#6366f1;}footer p{font-size:12px;color:rgba(255,255,255,.3);}
+@media(max-width:768px){.sg,.stats,.cg{grid-template-columns:1fr!important;}body{padding-bottom:60px;}nav ul,.ncta{display:none;}}
+.mnav{display:none;position:fixed;bottom:0;left:0;right:0;height:60px;background:#060611;border-top:2px solid #6366f1;z-index:9999;align-items:stretch;justify-content:space-around;}
+@media(max-width:768px){.mnav{display:flex!important;}}
+.mi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:rgba(255,255,255,.3);font-size:9px;font-weight:700;text-transform:uppercase;}
+.mi:hover,.mi.active{color:#6366f1;}
+.mi svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;}
+</style></head><body>
+<nav><div class="logo">ElektroShop<span></span></div>
+<ul><li><a href="#svcs">Hizmetler</a></li><li><a href="#contact">İletişim</a></li></ul>
+<a href="#contact" class="ncta">İletişim</a></nav>
+<section class="hero"><div class="hc">
+<div class="htag">📱 Elektronik & Teknoloji</div>
+<h1>Teknoloji Her Bütçeye<br><span></span></h1>
+<p class="hp">Akıllı telefon, tablet, laptop. Sıfır ve yenilenmiş, taksit imkânı.</p>
+<div class="btns"><a href="#svcs" class="b1">Keşfet →</a><a href="#contact" class="b2">İletişim</a></div>
+</div></section>
+<section class="svcs" id="svcs">
+<span class="stag">Hizmetlerimiz</span>
+<h2 class="sh2">Uzman Kadromuzla<br>Yanınızdayız</h2>
+<div class="sg">
+<div class="sc"><div class="si">📱</div><div class="sn">Akıllı Telefon</div><div class="sd">Profesyonel ekibimizle yüksek kalite standartlarında hizmet sunuyoruz.</div></div>
+<div class="sc"><div class="si">💻</div><div class="sn">Laptop & Tablet</div><div class="sd">Sektör deneyimimiz ve teknolojik altyapımızla fark yaratıyoruz.</div></div>
+<div class="sc"><div class="si">🎧</div><div class="sn">Aksesuar</div><div class="sd">Müşteri memnuniyetini her zaman ön planda tutarak çalışıyoruz.</div></div>
+</div></section>
+<div class="stats">
+<div class="sti"><div class="stN">15+</div><div class="stL">Yıllık Deneyim</div></div>
+<div class="sti"><div class="stN">500+</div><div class="stL">Mutlu Müşteri</div></div>
+<div class="sti"><div class="stN">98%</div><div class="stL">Memnuniyet</div></div>
+<div class="sti"><div class="stN">7/24</div><div class="stL">Destek</div></div>
+</div>
+<section class="cta"><h2>Hemen <span style="color:#6366f1">Başlayalım</span></h2>
+<p>Ücretsiz danışmanlık için bugün iletişime geçin.</p>
+<a href="#contact" class="bc">Teklif Al →</a></section>
+<section class="contact" id="contact">
+<span class="stag" style="display:block;text-align:center">İletişim</span>
+<h2 class="sh2" style="text-align:center">Bize Ulaşın</h2>
+<div class="cg">
+<div class="ci"><h3>İletişim Bilgileri</h3><p><strong>Telefon:</strong> 0XXX XXX XX XX<br><strong>E-posta:</strong> info@telefon-elektronik.com.tr<br><strong>Adres:</strong> İstanbul, Türkiye<br><strong>Mesai:</strong> Pzt–Cum 09:00–18:00</p></div>
+<div><input type="text" placeholder="Adınız"><input type="tel" placeholder="Telefon"><textarea placeholder="Mesajınız..."></textarea><button type="submit">Gönder →</button></div>
+</div></section>
+<footer><div class="fl">ElektroShop<span></span></div><p>© 2026 ElektroShop. Tüm hakları saklıdır.</p></footer>
+<nav class="mnav">
+<a href="#svcs" class="mi active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Hizmet</a>
+<a href="#contact" class="mi"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07"/></svg>İletişim</a>
+</nav>
+</body></html>
